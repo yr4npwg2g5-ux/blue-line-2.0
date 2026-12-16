@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071321">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>BLUE LINE 2.0</title>
+<style>
+:root{--bg:#071321;--panel:#0d2034;--panel2:#102943;--line:#1c3d5c;--blue:#35a8ff;--cyan:#79d7ff;--muted:#91a9bf;--white:#edf7ff;--good:#54d6a1;--warn:#ffca6a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#12385b 0,transparent 42%),var(--bg);color:var(--white);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:24px 20px 16px;max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid var(--blue);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:900;letter-spacing:-2px;box-shadow:0 0 22px #35a8ff22}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2.5px;font-weight:800}.brand h1{font-size:22px;letter-spacing:2px;margin:0}.sub{color:var(--muted);margin:10px 0 0;font-size:13px}
+main{max-width:1050px;margin:auto;padding:0 16px 36px}.statusbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}.pill{border:1px solid var(--line);background:#0b1c2c;color:var(--muted);border-radius:99px;padding:6px 10px;font-size:11px}.pill b{color:var(--good)}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 13px;scrollbar-width:none}nav button{flex:0 0 auto;background:#0b1c2c;color:var(--muted);border:1px solid var(--line);padding:10px 13px;border-radius:10px;font-weight:700}nav button.active{background:#12385b;border-color:var(--blue);color:white}
+.view{display:none}.view.active{display:block}.hero{padding:22px;border:1px solid #23527a;border-radius:18px;background:linear-gradient(120deg,#102e49,#0a1a2a 75%);margin:8px 0 16px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #35a8ff33;border-radius:50%;right:-70px;top:-90px;box-shadow:0 0 0 22px #35a8ff0b,0 0 0 46px #35a8ff08}.hero h2{font-size:25px;margin:5px 0}.hero p{color:var(--muted);max-width:520px;margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.card{background:linear-gradient(150deg,var(--panel),#091827);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.card h3{font-size:15px;margin:0 0 6px}.card p{font-size:13px;color:var(--muted);margin:5px 0 12px}.kicker{font-size:10px;letter-spacing:1.8px;color:var(--cyan);font-weight:800;text-transform:uppercase}.big{font-size:25px;font-weight:800;margin:6px 0}.muted{color:var(--muted)}button,.linkbtn{cursor:pointer;font:inherit}.action{background:#12385b;border:1px solid #28669b;color:#eaf7ff;border-radius:9px;padding:9px 12px;font-weight:700;text-decoration:none;display:inline-block;font-size:12px}.action.secondary{background:#0a1a29;border-color:var(--line);color:var(--muted)}.action:active{transform:scale(.98)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #19344c}.row:last-child{border:0}.row small{display:block;color:var(--muted);font-size:11px}.switch{width:42px;height:24px;border-radius:99px;background:#29435a;border:0;padding:3px}.switch:after{content:"";display:block;width:18px;height:18px;background:#a8bbcc;border-radius:50%;transition:.15s}.switch.on{background:#1478ba}.switch.on:after{transform:translateX(18px);background:white}
+input,textarea{width:100%;background:#071624;border:1px solid var(--line);border-radius:9px;color:white;padding:11px;font:inherit}textarea{min-height:70px;resize:vertical}.task{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #19344c}.task input{width:auto;accent-color:var(--blue)}.task.done span{text-decoration:line-through;color:#68839b}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:18px 0 10px}.sectionhead h2{font-size:19px;margin:0}.notice{border-left:3px solid var(--warn);padding:10px 12px;background:#ffca6a0c;color:#c3d0dc;font-size:12px;border-radius:0 8px 8px 0;margin:12px 0}.foot{text-align:center;color:#617d96;font-size:11px;padding:25px 0 5px}
+@media(min-width:700px){header{padding-top:34px}main{padding-left:22px;padding-right:22px}.hero{padding:30px}.hero h2{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">BL</div><div><div class="eyebrow">PERSONAL SYSTEM</div><h1>BLUE LINE <span style="color:var(--cyan)">2.0</span></h1></div></div>
+ <p class="sub">One dashboard for your kit, missions, photography and flight-spotting tools.</p>
+</header>
+<main>
+ <div class="statusbar"><span class="pill"><b>●</b> SYSTEM READY</span><span class="pill">LOCAL DASHBOARD</span><span class="pill">v2.0</span></div>
+ <nav aria-label="Main navigation">
+  <button class="active" data-view="home">⌂ Home</button><button data-view="devices">▣ Devices</button><button data-view="connect">⌁ Connect</button><button data-view="aircraft">✈ Aircraft</button><button data-view="photo">◉ Photography</button><button data-view="gaming">▸ Gaming</button><button data-view="workshop">⚙ Workshop</button>
+ </nav>
+ <section id="home" class="view active">
+  <div class="hero"><div class="kicker">COMMAND CENTRE / 01</div><h2>Welcome back.</h2><p>Your gear, activities and quick tools — together in one place. BLUE LINE is ready when you are.</p></div>
+  <div class="grid">
+   <div class="card"><div class="kicker">QUICK MODE</div><h3 id="modeTitle">Everyday</h3><p id="modeDesc">Your normal daily setup.</p><button class="action" data-mode="Everyday">Everyday</button> <button class="action secondary" data-mode="Photo">Photo</button></div>
+   <div class="card"><div class="kicker">MISSION CHECKLIST</div><h3>Today's tasks</h3><div id="homeTasks" class="muted">No tasks yet.</div><p><button class="action secondary" data-goto="workshop">Open workshop →</button></p></div>
+   <div class="card"><div class="kicker">SYSTEM NOTE</div><div class="big">Your kit.</div><p>BLUE LINE organises your devices and opens useful tools. It does not secretly connect to or control them.</p></div>
+  </div>
+  <div class="sectionhead"><h2>Launch a section</h2></div>
+  <div class="grid">
+   <div class="card"><h3>Device bay</h3><p>Keep a list of your gear and mark what's with you.</p><button class="action secondary" data-goto="devices">Open devices →</button></div>
+   <div class="card"><h3>Aircraft desk</h3><p>Jump to flight tracking and aircraft information.</p><button class="action secondary" data-goto="aircraft">Open aircraft →</button></div>
+   <div class="card"><h3>Photo station</h3><p>Plan a spotting or GoPro photo session.</p><button class="action secondary" data-goto="photo">Open photography →</button></div>
+  </div>
+ </section>
+ <section id="devices" class="view">
+  <div class="sectionhead"><h2>Device bay</h2><span class="kicker">YOUR EQUIPMENT</span></div>
+  <p class="muted">Switches are your own checklist — they do not read the real battery or connection status.</p>
+  <div class="card" id="deviceList"></div>
+ </section>
+ <section id="connect" class="view">
+  <div class="hero"><div class="kicker">CONNECTIVITY</div><h2>Connection desk</h2><p>Shortcuts to the official apps and a clear view of what this website can connect to.</p></div>
+  <div class="notice">Important: iPhone browsers do not provide unrestricted Bluetooth scanning. This page cannot scan nearby devices or pair your Watch, AirPods, GoPro or Quest by itself.</div>
+  <div class="grid">
+   <div class="card"><h3>Apple devices</h3><p>Use iPhone Settings for Bluetooth pairing, and the Watch app for Apple Watch setup.</p><a class="action" href="App-Prefs:root=Bluetooth">Open Bluetooth settings</a></div>
+   <div class="card"><h3>GoPro HERO12</h3><p>Use GoPro Quik for camera pairing, preview and supported camera controls.</p><a class="action" href="https://gopro.com/en/gb/shop/quik-app-video-photo-editor">GoPro Quik info ↗</a></div>
+   <div class="card"><h3>Meta Quest</h3><p>Use the Meta Quest mobile app to manage headset pairing and supported features.</p><a class="action" href="https://www.meta.com/quest/">Meta Quest ↗</a></div>
+  </div>
+ </section>
+ <section id="aircraft" class="view">
+  <div class="hero"><div class="kicker">AIRCRAFT DESK</div><h2>Look up. Track smart.</h2><p>Quick links for aircraft spotting, flight tracking and identifying what you see.</p></div>
+  <div class="grid">
+   <div class="card"><h3>Live flight map</h3><p>See aircraft currently shown by a flight-tracking service.</p><a class="action" href="https://www.flightradar24.com/" target="_blank" rel="noopener">Open Flightradar24 ↗</a></div>
+   <div class="card"><h3>Alternative tracker</h3><p>Another live aircraft map and tracking service.</p><a class="action" href="https://globe.adsbexchange.com/" target="_blank" rel="noopener">Open ADS-B Exchange ↗</a></div>
+   <div class="card"><h3>Aircraft reference</h3><p>Look up aircraft types and technical information.</p><a class="action" href="https://www.planespotters.net/" target="_blank" rel="noopener">Open Planespotters ↗</a></div>
+  </div>
+  <div class="notice">Tracking coverage varies. Some aircraft may not appear, and map data can be delayed or incomplete.</div>
+ </section>
+ <section id="photo" class="view">
+  <div class="hero"><div class="kicker">PHOTO OPERATIONS</div><h2>Photography mode</h2><p>Prepare your camera, plan a session and keep a simple shot list.</p></div>
+  <div class="grid">
+   <div class="card"><h3>Session checklist</h3><div id="photoChecks"></div></div>
+   <div class="card"><h3>Shot notes</h3><p>Write down aircraft, location ideas or shots to try.</p><textarea id="photoNotes" placeholder="e.g. Take-off sequence, panning practice..."></textarea><p><button class="action" id="saveNotes">Save notes</button> <span id="noteSaved" class="muted"></span></p></div>
+  </div>
+ </section>
+ <section id="gaming" class="view">
+  <div class="hero"><div class="kicker">GAMING SYSTEMS</div><h2>Gaming bay</h2><p>Quick links for your Xbox, War Thunder and Quest setup.</p></div>
+  <div class="grid">
+   <div class="card"><h3>War Thunder</h3><p>Official game website and news.</p><a class="action" href="https://warthunder.com/" target="_blank" rel="noopener">Open War Thunder ↗</a></div>
+   <div class="card"><h3>Xbox</h3><p>Xbox support, account and console information.</p><a class="action" href="https://www.xbox.com/" target="_blank" rel="noopener">Open Xbox ↗</a></div>
+   <div class="card"><h3>Meta Quest</h3><p>Headset information and experiences.</p><a class="action" href="https://www.meta.com/quest/" target="_blank" rel="noopener">Open Quest ↗</a></div>
+  </div>
+ </section>
+ <section id="workshop" class="view">
+  <div class="hero"><div class="kicker">WORKSHOP</div><h2>Mission planner</h2><p>Add tasks for your next photo session, gaming setup or day out. Your list stays saved on this device.</p></div>
+  <div class="card"><h3>Mission checklist</h3><div style="display:flex;gap:8px;margin:12px 0"><input id="newTask" placeholder="Add a task..." maxlength="70"><button class="action" id="addTask">Add</button></div><div id="taskList"></div><p><button class="action secondary" id="clearDone">Clear completed</button></p></div>
+ </section>
+ <div class="foot">BLUE LINE 2.0 · Built for your devices · Your dashboard data stays in this browser</div>
+</main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('bl2_'+k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem('bl2_'+k,JSON.stringify(v));
+function go(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.view));
+$$('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
+const devices=['iPhone 17 Pro','Apple Watch SE 2','AirPods','GoPro HERO12','Meta Quest 3','MacBook Air M4','Xbox Series X'];
+let deviceState=read('devices',Object.fromEntries(devices.map(x=>[x,false])));
+function renderDevices(){$('#deviceList').innerHTML=devices.map((d,i)=>`<div class="row"><div><b>${d}</b><small> ${deviceState[d]?'Marked as with me':'Not marked as with me'}</small></div><button class="switch ${deviceState[d]?'on':''}" aria-label="Toggle ${d}" data-device="${i}"></button></div>`).join('');$$('[data-device]').forEach(b=>b.onclick=()=>{let d=devices[+b.dataset.device];deviceState[d]=!deviceState[d];save('devices',deviceState);renderDevices()})}
+renderDevices();
+let tasks=read('tasks',[]);
+function renderTasks(){const html=tasks.length?tasks.map((t,i)=>`<label class="task ${t.done?'done':''}"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span>${escapeHtml(t.text)}</span></label>`).join(''):'<p class="muted">No tasks yet — add your first mission above.</p>';$('#taskList').innerHTML=html;$('#homeTasks').innerHTML=tasks.length?tasks.filter(t=>!t.done).slice(0,3).map(t=>'• '+escapeHtml(t.text)).join('<br>'):'No tasks yet.';$$('[data-task]').forEach(c=>c.onchange=()=>{tasks[+c.dataset.task].done=c.checked;save('tasks',tasks);renderTasks()})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#addTask').onclick=()=>{let v=$('#newTask').value.trim();if(!v)return;tasks.push({text:v,done:false});$('#newTask').value='';save('tasks',tasks);renderTasks()};
+$('#newTask').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addTask').click()});
+$('#clearDone').onclick=()=>{tasks=tasks.filter(t=>!t.done);save('tasks',tasks);renderTasks()};
+renderTasks();
+const modeInfo={Everyday:'Your normal daily setup.',Photo:'Camera and spotting checklist ready.',Gaming:'Gaming links and setup ready.'};
+function setMode(m){$('#modeTitle').textContent=m;$('#modeDesc').textContent=modeInfo[m];save('mode',m)}
+$$('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));setMode(read('mode','Everyday'));
+const photoItems=['Charge GoPro and phone','Pack camera / lens / batteries','Clean lens and check storage','Check weather and location','Bring water and tell an adult where you are'];
+let photoState=read('photoChecks',[]);
+$('#photoChecks').innerHTML=photoItems.map((x,i)=>`<label class="task"><input type="checkbox" data-photo="${i}" ${photoState.includes(i)?'checked':''}><span>${x}</span></label>`).join('');
+$$('[data-photo]').forEach(c=>c.onchange=()=>{let i=+c.dataset.photo;photoState=c.checked?[...photoState,i]:photoState.filter(x=>x!==i);save('photoChecks',photoState)});
+$('#photoNotes').value=read('photoNotes','');
+$('#saveNotes').onclick=()=>{save('photoNotes',$('#photoNotes').value);$('#noteSaved').textContent='Saved ✓';setTimeout(()=>$('#noteSaved').textContent='',1800)};
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+</body></html>
